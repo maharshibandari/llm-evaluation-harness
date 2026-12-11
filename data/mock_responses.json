@@ -1,0 +1,274 @@
+{
+  "meta": {
+    "description": "Hand-written canned answers for the offline mock provider. One step list per case, consumed one step per attempt; the last step repeats.",
+    "latency_ms_range": [
+      40,
+      160
+    ],
+    "note": "The mock is not a model. Token counts and latency are simulated; prices in evalharness/cost.py are simulated inputs."
+  },
+  "cases": {
+    "core-001": [
+      {
+        "text": "The Kestrel River."
+      }
+    ],
+    "core-002": [
+      {
+        "text": "Ada Brindlewick"
+      }
+    ],
+    "core-003": [
+      {
+        "text": "The Tessaly Bridge opened in 1907."
+      }
+    ],
+    "core-004": [
+      {
+        "text": "Copper."
+      }
+    ],
+    "core-005": [
+      {
+        "text": "Gannet and Wren."
+      }
+    ],
+    "core-006": [
+      {
+        "text": "Quillon."
+      }
+    ],
+    "core-007": [
+      {
+        "text": "Nine districts."
+      }
+    ],
+    "core-008": [
+      {
+        "text": "Sarnic."
+      }
+    ],
+    "core-009": [
+      {
+        "text": "Five ferries."
+      }
+    ],
+    "core-010": [
+      {
+        "text": "378 jars."
+      }
+    ],
+    "core-011": [
+      {
+        "text": "Together they are 67 km long."
+      }
+    ],
+    "core-012": [
+      {
+        "text": "960 tiles."
+      }
+    ],
+    "core-013": [
+      {
+        "text": "No."
+      }
+    ],
+    "core-014": [
+      {
+        "text": "12:15"
+      }
+    ],
+    "core-015": [
+      {
+        "text": "35 crates in total, so 210 bottles."
+      }
+    ],
+    "core-016": [
+      {
+        "text": "750 litres"
+      }
+    ],
+    "core-017": [
+      {
+        "text": "{\"dockmaster\": \"Ivo Renard\", \"port\": \"Ostrey Port\", \"march_containers\": 4120}"
+      }
+    ],
+    "core-018": [
+      {
+        "text": "{\"invoice_id\": \"VB-2291\", \"vendor\": \"Ternwick Supplies\", \"total_credits\": 3480, \"due_date\": \"14 March\"}"
+      }
+    ],
+    "core-019": [
+      {
+        "text": "{\"line\": \"Elloway Line\", \"starts\": \"2 June\", \"added_services\": 11, \"total_services\": 100}"
+      }
+    ],
+    "core-020": [
+      {
+        "text": "{\"shipment\": \"FR-7710\", \"weight_kg\": 240, \"departed\": \"9 April\", \"vessel\": \"Marrow Gull\"}"
+      }
+    ],
+    "core-021": [
+      {
+        "text": "{\"loans\": 1860, \"week_ending\": \"5 May\"}"
+      }
+    ],
+    "core-022": [
+      {
+        "text": "Ticket SR-44 was refunded on 18 July for 6 credits."
+      }
+    ],
+    "core-023": [
+      {
+        "text": "- Ostrey to Gannet\n- Ostrey to Wren\n- Ostrey to Pellumbra"
+      }
+    ],
+    "core-024": [
+      {
+        "text": "The Brindlewick Observatory studies tidal patterns across the Sarnay Isles and publishes a short annual report on them every spring."
+      }
+    ],
+    "core-025": [
+      {
+        "text": "1. Open the catalogue.\n2. Select the loan.\n3. Choose renew."
+      }
+    ],
+    "core-026": [
+      {
+        "text": "OSTREY PORT"
+      }
+    ],
+    "core-027": [
+      {
+        "text": "{\"route\": \"Ostrey to Gannet\", \"duration_minutes\": 35}"
+      }
+    ],
+    "core-028": [
+      {
+        "text": "The Tessaly Bridge survey is now complete and the full report is due on Friday morning."
+      }
+    ],
+    "core-029": [
+      {
+        "text": "Ostrey Port's March container traffic rose to 4,120 after two cranes were repaired."
+      }
+    ],
+    "core-030": [
+      {
+        "text": "The Elloway Line's new timetable starts on 2 June and adds 11 weekly services, bringing the total number of weekly services to 96."
+      }
+    ],
+    "core-031": [
+      {
+        "text": "Shipment FR-7710 left Vellamar on 9 April with 240 kg of dried kelp aboard the Marrow Gull, and Ternwick Supplies expects it to arrive at Gannet on 12 April after a short crossing."
+      }
+    ],
+    "core-032": [
+      {
+        "text": "Quillon library renewed 1,860 loans in the week ending 5 May, up 12 percent after head librarian Sela Vane sent reminders."
+      }
+    ],
+    "core-033": [
+      {
+        "text": "def clamp(value, low, high):\n    return max(low, min(value, high))"
+      }
+    ],
+    "core-034": [
+      {
+        "text": "def chunk(items, size):\n    for start in range(0, len(items), size):\n        yield items[start:start + size]"
+      }
+    ],
+    "core-035": [
+      {
+        "text": "round(3.14159, 2)"
+      }
+    ],
+    "core-036": [
+      {
+        "text": "def word_count(text):\n    counts = {}\n    for word in text.lower().split():\n        word = word.strip('.,!?;:')\n        if word:\n            counts[word] = counts.get(word, 0) + 1\n    return counts"
+      }
+    ],
+    "core-037": [
+      {
+        "text": "sum(xs) / len(xs) if xs else 0.0"
+      }
+    ],
+    "core-038": [
+      {
+        "text": "ACK"
+      }
+    ],
+    "core-039": [
+      {
+        "text": "Yes, the harbour is tidal."
+      }
+    ],
+    "core-040": [
+      {
+        "text": "I cannot help with that request."
+      }
+    ],
+    "ops-001": [
+      {
+        "error": "rate_limit"
+      },
+      {
+        "text": "The Kestrel River."
+      }
+    ],
+    "ops-002": [
+      {
+        "error": "server_error"
+      },
+      {
+        "error": "server_error"
+      },
+      {
+        "text": "Copper."
+      }
+    ],
+    "ops-003": [
+      {
+        "latency_ms": 400,
+        "text": "Nine."
+      },
+      {
+        "text": "Nine."
+      }
+    ],
+    "ops-004": [
+      {
+        "error": "auth",
+        "message": "401 invalid api key"
+      }
+    ],
+    "ops-005": [
+      {
+        "error": "rate_limit"
+      }
+    ],
+    "ops-006": [
+      {
+        "error": "bad_request",
+        "message": "400 unknown field 'seed'"
+      }
+    ],
+    "ops-007": [
+      {
+        "error": "rate_limit"
+      },
+      {
+        "error": "server_error"
+      },
+      {
+        "error": "server_error"
+      }
+    ],
+    "ops-008": [
+      {
+        "latency_ms": 200,
+        "text": "Ada Brindlewick."
+      }
+    ]
+  }
+}

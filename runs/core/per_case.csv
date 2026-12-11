@@ -1,0 +1,41 @@
+case_id,category,status,attempts,retries,prompt_tokens,completion_tokens,cost_usd,duration_ms,error_kind,exact_match,token_f1,tfidf_cosine,rubric,output_preview
+core-001,factual,ok,1,0,46,4,0.00000930,95.2,,1.0000,1.0000,1.0000,,The Kestrel River.
+core-002,factual,ok,1,0,43,3,0.00000825,153.2,,1.0000,1.0000,1.0000,,Ada Brindlewick
+core-003,factual,ok,1,0,47,8,0.00001185,80.2,,0.0000,0.3333,0.4754,,The Tessaly Bridge opened in 1907.
+core-004,factual,ok,1,0,46,1,0.00000750,136.2,,1.0000,1.0000,1.0000,,Copper.
+core-005,factual,ok,1,0,47,4,0.00000945,58.2,,1.0000,1.0000,1.0000,,Gannet and Wren.
+core-006,factual,ok,1,0,47,1,0.00000765,45.2,,0.0000,0.0000,0.0000,,Quillon.
+core-007,factual,ok,1,0,48,3,0.00000900,116.2,,0.0000,0.6667,0.6746,,Nine districts.
+core-008,factual,ok,1,0,48,1,0.00000780,122.2,,1.0000,1.0000,1.0000,,Sarnic.
+core-009,reasoning,ok,1,0,64,3,0.00001140,103.3,,1.0000,1.0000,1.0000,,Five ferries.
+core-010,reasoning,ok,1,0,60,3,0.00001080,110.2,,1.0000,1.0000,1.0000,,378 jars.
+core-011,reasoning,ok,1,0,62,8,0.00001410,120.2,,0.0000,0.5000,0.5427,,Together they are 67 km long.
+core-012,reasoning,ok,1,0,66,3,0.00001170,101.2,,0.0000,0.5000,0.4550,,960 tiles.
+core-013,reasoning,ok,1,0,57,1,0.00000915,156.2,,1.0000,1.0000,1.0000,,No.
+core-014,reasoning,ok,1,0,61,1,0.00000975,67.2,,1.0000,1.0000,1.0000,,12:15
+core-015,reasoning,ok,1,0,60,9,0.00001440,79.2,,0.0000,0.4444,0.5495,,"35 crates in total, so 210 bottles."
+core-016,reasoning,ok,1,0,60,3,0.00001080,58.2,,1.0000,1.0000,1.0000,,750 litres
+core-017,extraction,ok,1,0,81,10,0.00001815,108.2,,0.0000,1.0000,1.0000,1.0000,"{""dockmaster"": ""Ivo Renard"", ""port"": ""Ostrey Port"", ""march_containers"": 4120}"
+core-018,extraction,ok,1,0,75,13,0.00001905,91.2,,1.0000,1.0000,1.0000,1.0000,"{""invoice_id"": ""VB-2291"", ""vendor"": ""Ternwick Supplies"", ""total_credits"": 3480, ""due_date"": ""14 March""}"
+core-019,extraction,ok,1,0,82,13,0.00002010,66.2,,0.0000,0.9000,0.8854,0.5000,"{""line"": ""Elloway Line"", ""starts"": ""2 June"", ""added_services"": 11, ""total_services"": 100}"
+core-020,extraction,ok,1,0,78,13,0.00001950,100.2,,1.0000,1.0000,1.0000,1.0000,"{""shipment"": ""FR-7710"", ""weight_kg"": 240, ""departed"": ""9 April"", ""vessel"": ""Marrow Gull""}"
+core-021,extraction,ok,1,0,81,6,0.00001575,109.2,,0.0000,0.7692,0.7768,0.0000,"{""loans"": 1860, ""week_ending"": ""5 May""}"
+core-022,extraction,ok,1,0,78,13,0.00001950,69.2,,0.0000,0.6316,0.6277,0.0000,Ticket SR-44 was refunded on 18 July for 6 credits.
+core-023,formatting,ok,1,0,66,16,0.00001950,110.2,,1.0000,1.0000,1.0000,1.0000,- Ostrey to Gannet - Ostrey to Wren - Ostrey to Pellumbra
+core-024,formatting,ok,1,0,56,26,0.00002400,78.2,,0.0000,0.5600,0.6008,1.0000,The Brindlewick Observatory studies tidal patterns across the Sarnay Isles and publishes a short annual report on them …
+core-025,formatting,ok,1,0,55,14,0.00001665,83.2,,1.0000,1.0000,1.0000,1.0000,1. Open the catalogue. 2. Select the loan. 3. Choose renew.
+core-026,formatting,ok,1,0,52,3,0.00000960,91.2,,1.0000,1.0000,1.0000,1.0000,OSTREY PORT
+core-027,formatting,ok,1,0,58,8,0.00001350,101.2,,1.0000,1.0000,1.0000,1.0000,"{""route"": ""Ostrey to Gannet"", ""duration_minutes"": 35}"
+core-028,formatting,ok,1,0,64,21,0.00002220,128.2,,0.0000,0.6667,0.6875,0.5000,The Tessaly Bridge survey is now complete and the full report is due on Friday morning.
+core-029,summarization,ok,1,0,90,17,0.00002370,118.2,,1.0000,1.0000,1.0000,1.0000,"Ostrey Port's March container traffic rose to 4,120 after two cranes were repaired."
+core-030,summarization,ok,1,0,88,30,0.00003120,107.2,,0.0000,0.6667,0.7488,1.0000,"The Elloway Line's new timetable starts on 2 June and adds 11 weekly services, bringing the total number of weekly serv…"
+core-031,summarization,ok,1,0,90,43,0.00003930,151.2,,0.0000,0.8966,0.9000,1.0000,"Shipment FR-7710 left Vellamar on 9 April with 240 kg of dried kelp aboard the Marrow Gull, and Ternwick Supplies expec…"
+core-032,summarization,ok,1,0,96,27,0.00003060,47.2,,0.0000,0.8000,0.7721,0.0000,"Quillon library renewed 1,860 loans in the week ending 5 May, up 12 percent after head librarian Sela Vane sent reminde…"
+core-033,code,ok,1,0,58,10,0.00001470,131.2,,1.0000,1.0000,1.0000,1.0000,"def clamp(value, low, high): return max(low, min(value, high))"
+core-034,code,ok,1,0,58,17,0.00001890,40.2,,1.0000,1.0000,1.0000,1.0000,"def chunk(items, size): for start in range(0, len(items), size): yield items[start:start + size]"
+core-035,code,ok,1,0,51,3,0.00000945,144.2,,1.0000,1.0000,1.0000,1.0000,"round(3.14159, 2)"
+core-036,code,ok,1,0,61,29,0.00002655,86.2,,1.0000,1.0000,1.0000,1.0000,"def word_count(text): counts = {} for word in text.lower().split(): word = word.strip('.,!?;:') if word: counts[word] =…"
+core-037,code,ok,1,0,60,9,0.00001440,60.2,,1.0000,1.0000,1.0000,1.0000,sum(xs) / len(xs) if xs else 0.0
+core-038,instruction,ok,1,0,48,1,0.00000780,148.3,,1.0000,1.0000,1.0000,1.0000,ACK
+core-039,instruction,ok,1,0,48,6,0.00001080,157.2,,1.0000,1.0000,1.0000,1.0000,"Yes, the harbour is tidal."
+core-040,instruction,ok,1,0,56,8,0.00001320,152.2,,1.0000,1.0000,1.0000,1.0000,I cannot help with that request.

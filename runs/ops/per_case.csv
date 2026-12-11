@@ -1,0 +1,9 @@
+case_id,category,status,attempts,retries,prompt_tokens,completion_tokens,cost_usd,duration_ms,error_kind,exact_match,token_f1,tfidf_cosine,rubric,output_preview
+ops-001,operational,ok,2,1,46,4,0.00000930,261.9,,1.0000,1.0000,1.0000,,The Kestrel River.
+ops-002,operational,ok,3,2,46,1,0.00000750,403.9,,1.0000,1.0000,1.0000,,Copper.
+ops-003,operational,ok,2,1,48,1,0.00000780,504.9,,1.0000,1.0000,1.0000,,Nine.
+ops-004,operational,error,1,0,0,0,0.00000000,150.2,auth,,,,,
+ops-005,operational,error,3,2,0,0,0.00000000,442.1,rate_limit,,,,,
+ops-006,operational,error,1,0,0,0,0.00000000,138.2,bad_request,,,,,
+ops-007,operational,error,3,2,0,0,0.00000000,408.4,server_error,,,,,
+ops-008,operational,ok,1,0,43,3,0.00000825,200.2,,1.0000,1.0000,1.0000,,Ada Brindlewick.

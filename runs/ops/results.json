@@ -1,0 +1,645 @@
+{
+  "harness_version": "0.1.0",
+  "run_label": "ops",
+  "started_at": "2026-12-12T00:53:19+0530",
+  "duration_s": 2.511,
+  "config": {
+    "dataset": "data/eval_ops.jsonl",
+    "out_dir": "runs/ops",
+    "provider": "mock",
+    "model": "mock-gpt-small",
+    "metrics": [
+      "exact_match",
+      "token_f1",
+      "tfidf_cosine",
+      "rubric"
+    ],
+    "max_attempts": 3,
+    "timeout_s": 0.3,
+    "backoff_base_s": 0.05,
+    "backoff_factor": 2.0,
+    "jitter": 0.1,
+    "seed": 7,
+    "variant": "faithful",
+    "mock_script": "data/mock_responses.json",
+    "base_url": "",
+    "price_in": null,
+    "price_out": null,
+    "run_label": "ops"
+  },
+  "provider": {
+    "provider": "mock",
+    "model": "mock-gpt-small",
+    "variant": "faithful",
+    "seed": 7,
+    "simulated": true,
+    "latency_ms_range": [
+      40,
+      160
+    ],
+    "cases_in_script": 48
+  },
+  "dataset": {
+    "path": "data/eval_ops.jsonl",
+    "cases": 8,
+    "categories": {
+      "operational": 8
+    }
+  },
+  "notes": [
+    "Offline mock provider: answers are canned per case. The mock is not a model; latency, token counts and prices are simulated inputs."
+  ],
+  "thresholds": {
+    "exact_match": 1.0,
+    "token_f1": 0.5,
+    "tfidf_cosine": 0.55,
+    "rubric": 0.99
+  },
+  "totals": {
+    "cases": 8,
+    "scored": 4,
+    "errored": 4,
+    "error_rate": 0.5,
+    "attempts": 16,
+    "retries": 8,
+    "prompt_tokens": 183,
+    "completion_tokens": 9,
+    "total_tokens": 192,
+    "cost_usd": 3.285e-05,
+    "duration_s": 2.5110875949999354,
+    "errors_by_kind": {
+      "auth": 1,
+      "bad_request": 1,
+      "rate_limit": 1,
+      "server_error": 1
+    }
+  },
+  "metrics": [
+    {
+      "metric": "exact_match",
+      "n": 4,
+      "mean": 1.0,
+      "median": 1.0,
+      "p10": 1.0,
+      "p90": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "pass_threshold": 1.0,
+      "pass_count": 4,
+      "pass_rate": 1.0
+    },
+    {
+      "metric": "token_f1",
+      "n": 4,
+      "mean": 1.0,
+      "median": 1.0,
+      "p10": 1.0,
+      "p90": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "pass_threshold": 0.5,
+      "pass_count": 4,
+      "pass_rate": 1.0
+    },
+    {
+      "metric": "tfidf_cosine",
+      "n": 4,
+      "mean": 1.0,
+      "median": 0.9999999999999999,
+      "p10": 0.9999999999999998,
+      "p90": 1.0,
+      "min": 0.9999999999999998,
+      "max": 1.0,
+      "pass_threshold": 0.55,
+      "pass_count": 4,
+      "pass_rate": 1.0
+    },
+    {
+      "metric": "rubric",
+      "n": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "p10": 0.0,
+      "p90": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "pass_threshold": 0.99,
+      "pass_count": 0,
+      "pass_rate": 0.0
+    }
+  ],
+  "categories": [
+    {
+      "category": "operational",
+      "cases": 8,
+      "scored": 4,
+      "errored": 4,
+      "exact_match": 1.0,
+      "token_f1": 1.0,
+      "tfidf_cosine": 1.0,
+      "rubric": null
+    }
+  ],
+  "retry_log": [
+    {
+      "case_id": "ops-001",
+      "attempt": 1,
+      "error_kind": "rate_limit",
+      "backoff_s": 0.0502
+    },
+    {
+      "case_id": "ops-002",
+      "attempt": 1,
+      "error_kind": "server_error",
+      "backoff_s": 0.0531
+    },
+    {
+      "case_id": "ops-002",
+      "attempt": 2,
+      "error_kind": "server_error",
+      "backoff_s": 0.104
+    },
+    {
+      "case_id": "ops-003",
+      "attempt": 1,
+      "error_kind": "timeout",
+      "backoff_s": 0.0503
+    },
+    {
+      "case_id": "ops-005",
+      "attempt": 1,
+      "error_kind": "rate_limit",
+      "backoff_s": 0.0512
+    },
+    {
+      "case_id": "ops-005",
+      "attempt": 2,
+      "error_kind": "rate_limit",
+      "backoff_s": 0.1059
+    },
+    {
+      "case_id": "ops-007",
+      "attempt": 1,
+      "error_kind": "rate_limit",
+      "backoff_s": 0.0532
+    },
+    {
+      "case_id": "ops-007",
+      "attempt": 2,
+      "error_kind": "server_error",
+      "backoff_s": 0.1061
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "ops-001",
+      "category": "operational",
+      "status": "ok",
+      "scored": true,
+      "output": "The Kestrel River.",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": false,
+          "error_kind": "rate_limit",
+          "retryable": true,
+          "error_message": "simulated rate_limit failure",
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 157.19,
+          "backoff_s": 0.0502
+        },
+        {
+          "index": 2,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 46,
+            "completion_tokens": 4,
+            "total_tokens": 50
+          },
+          "cost_usd": 9.3e-06,
+          "latency_ms": 54.24,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 1,
+      "usage": {
+        "prompt_tokens": 46,
+        "completion_tokens": 4,
+        "total_tokens": 50
+      },
+      "cost_usd": 9.3e-06,
+      "duration_ms": 261.87,
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "tfidf_cosine": 1.0,
+        "rubric": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "ops-002",
+      "category": "operational",
+      "status": "ok",
+      "scored": true,
+      "output": "Copper.",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": false,
+          "error_kind": "server_error",
+          "retryable": true,
+          "error_message": "simulated server_error failure",
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 60.15,
+          "backoff_s": 0.0531
+        },
+        {
+          "index": 2,
+          "ok": false,
+          "error_kind": "server_error",
+          "retryable": true,
+          "error_message": "simulated server_error failure",
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 134.16,
+          "backoff_s": 0.104
+        },
+        {
+          "index": 3,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 46,
+            "completion_tokens": 1,
+            "total_tokens": 47
+          },
+          "cost_usd": 7.5e-06,
+          "latency_ms": 52.18,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 2,
+      "usage": {
+        "prompt_tokens": 46,
+        "completion_tokens": 1,
+        "total_tokens": 47
+      },
+      "cost_usd": 7.5e-06,
+      "duration_ms": 403.91,
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "tfidf_cosine": 1.0,
+        "rubric": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "ops-003",
+      "category": "operational",
+      "status": "ok",
+      "scored": true,
+      "output": "Nine.",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": false,
+          "error_kind": "timeout",
+          "retryable": true,
+          "error_message": "simulated timeout: 400ms latency exceeded 300ms budget",
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 300.15,
+          "backoff_s": 0.0503
+        },
+        {
+          "index": 2,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 48,
+            "completion_tokens": 1,
+            "total_tokens": 49
+          },
+          "cost_usd": 7.8e-06,
+          "latency_ms": 154.22,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 1,
+      "usage": {
+        "prompt_tokens": 48,
+        "completion_tokens": 1,
+        "total_tokens": 49
+      },
+      "cost_usd": 7.8e-06,
+      "duration_ms": 504.92,
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "tfidf_cosine": 1.0,
+        "rubric": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "ops-004",
+      "category": "operational",
+      "status": "error",
+      "scored": false,
+      "output": null,
+      "attempts": [
+        {
+          "index": 1,
+          "ok": false,
+          "error_kind": "auth",
+          "retryable": false,
+          "error_message": "401 invalid api key",
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 150.19,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "cost_usd": 0.0,
+      "duration_ms": 150.21,
+      "scores": {
+        "exact_match": null,
+        "token_f1": null,
+        "tfidf_cosine": null,
+        "rubric": null
+      },
+      "error": {
+        "kind": "auth",
+        "message": "401 invalid api key"
+      }
+    },
+    {
+      "case_id": "ops-005",
+      "category": "operational",
+      "status": "error",
+      "scored": false,
+      "output": null,
+      "attempts": [
+        {
+          "index": 1,
+          "ok": false,
+          "error_kind": "rate_limit",
+          "retryable": true,
+          "error_message": "simulated rate_limit failure",
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 93.19,
+          "backoff_s": 0.0512
+        },
+        {
+          "index": 2,
+          "ok": false,
+          "error_kind": "rate_limit",
+          "retryable": true,
+          "error_message": "simulated rate_limit failure",
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 140.19,
+          "backoff_s": 0.1059
+        },
+        {
+          "index": 3,
+          "ok": false,
+          "error_kind": "rate_limit",
+          "retryable": true,
+          "error_message": "simulated rate_limit failure",
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 51.18,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 2,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "cost_usd": 0.0,
+      "duration_ms": 442.06,
+      "scores": {
+        "exact_match": null,
+        "token_f1": null,
+        "tfidf_cosine": null,
+        "rubric": null
+      },
+      "error": {
+        "kind": "rate_limit",
+        "message": "simulated rate_limit failure"
+      }
+    },
+    {
+      "case_id": "ops-006",
+      "category": "operational",
+      "status": "error",
+      "scored": false,
+      "output": null,
+      "attempts": [
+        {
+          "index": 1,
+          "ok": false,
+          "error_kind": "bad_request",
+          "retryable": false,
+          "error_message": "400 unknown field 'seed'",
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 138.18,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "cost_usd": 0.0,
+      "duration_ms": 138.2,
+      "scores": {
+        "exact_match": null,
+        "token_f1": null,
+        "tfidf_cosine": null,
+        "rubric": null
+      },
+      "error": {
+        "kind": "bad_request",
+        "message": "400 unknown field 'seed'"
+      }
+    },
+    {
+      "case_id": "ops-007",
+      "category": "operational",
+      "status": "error",
+      "scored": false,
+      "output": null,
+      "attempts": [
+        {
+          "index": 1,
+          "ok": false,
+          "error_kind": "rate_limit",
+          "retryable": true,
+          "error_message": "simulated rate_limit failure",
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 77.17,
+          "backoff_s": 0.0532
+        },
+        {
+          "index": 2,
+          "ok": false,
+          "error_kind": "server_error",
+          "retryable": true,
+          "error_message": "simulated server_error failure",
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 70.25,
+          "backoff_s": 0.1061
+        },
+        {
+          "index": 3,
+          "ok": false,
+          "error_kind": "server_error",
+          "retryable": true,
+          "error_message": "simulated server_error failure",
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 101.23,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 2,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "cost_usd": 0.0,
+      "duration_ms": 408.43,
+      "scores": {
+        "exact_match": null,
+        "token_f1": null,
+        "tfidf_cosine": null,
+        "rubric": null
+      },
+      "error": {
+        "kind": "server_error",
+        "message": "simulated server_error failure"
+      }
+    },
+    {
+      "case_id": "ops-008",
+      "category": "operational",
+      "status": "ok",
+      "scored": true,
+      "output": "Ada Brindlewick.",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 43,
+            "completion_tokens": 3,
+            "total_tokens": 46
+          },
+          "cost_usd": 8.25e-06,
+          "latency_ms": 200.16,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 43,
+        "completion_tokens": 3,
+        "total_tokens": 46
+      },
+      "cost_usd": 8.25e-06,
+      "duration_ms": 200.18,
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "tfidf_cosine": 1.0,
+        "rubric": null
+      },
+      "error": null
+    }
+  ],
+  "errored_case_ids": [
+    "ops-004",
+    "ops-005",
+    "ops-006",
+    "ops-007"
+  ]
+}

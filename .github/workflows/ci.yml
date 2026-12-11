@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Show the interpreter
+        run: python --version
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -t . -v
+
+      - name: Smoke run on the core dataset (offline mock, no API key)
+        run: |
+          python -m evalharness run \
+            --dataset data/eval_core.jsonl \
+            --mock data/mock_responses.json \
+            --out runs/ci \
+            --timeout 2.0
+
+      - name: Second run with degraded answers
+        run: |
+          python -m evalharness run \
+            --dataset data/eval_core.jsonl \
+            --mock data/mock_responses.json \
+            --out runs/ci-truncated \
+            --variant truncate \
+            --timeout 2.0 \
+            --quiet
+
+      - name: The regression gate must trip on the degraded run
+        run: |
+          set +e
+          python -m evalharness compare runs/ci runs/ci-truncated \
+            --primary-metric token_f1 --tolerance 0.05 --fail-on-regression > /dev/null
+          status=$?
+          set -e
+          if [ "$status" -ne 1 ]; then
+            echo "expected exit 1 from the regression gate, got $status"
+            exit 1
+          fi
+
+      - name: Operational dataset reports errors instead of scoring them
+        run: |
+          python -m evalharness run \
+            --dataset data/eval_ops.jsonl \
+            --mock data/mock_responses.json \
+            --out runs/ci-ops \
+            --timeout 0.3 \
+            --max-attempts 3 \
+            --backoff-base 0.05 \
+            --quiet
+
+      - name: Threshold evidence regenerates
+        if: matrix.python-version == '3.12'
+        run: python scripts/calibrate_thresholds.py > /dev/null
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: run-artifacts-${{ matrix.python-version }}
+          path: runs/
+          if-no-files-found: warn

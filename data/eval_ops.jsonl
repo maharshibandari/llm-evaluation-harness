@@ -1,0 +1,8 @@
+{"id": "ops-001", "category": "operational", "prompt": "Which river feeds the harbour at Vellamar?", "reference": "The Kestrel River.", "tags": ["retry"]}
+{"id": "ops-002", "category": "operational", "prompt": "What ore is mined at Mount Ferrow?", "reference": "Copper.", "tags": ["retry"]}
+{"id": "ops-003", "category": "operational", "prompt": "How many districts does the city of Quillon have?", "reference": "Nine.", "tags": ["timeout"]}
+{"id": "ops-004", "category": "operational", "prompt": "What is the official language of the Sarnay Isles?", "reference": "Sarnic.", "tags": ["hard-failure"]}
+{"id": "ops-005", "category": "operational", "prompt": "What is the capital of the Pellumbra province?", "reference": "Ostrey.", "tags": ["exhausted"]}
+{"id": "ops-006", "category": "operational", "prompt": "Which two islands make up the Larkspur Pair?", "reference": "Gannet and Wren.", "tags": ["hard-failure"]}
+{"id": "ops-007", "category": "operational", "prompt": "In what year did the Tessaly Bridge open?", "reference": "1907.", "tags": ["exhausted"]}
+{"id": "ops-008", "category": "operational", "prompt": "Who founded the Brindlewick Observatory?", "reference": "Ada Brindlewick.", "tags": ["slow-success"]}

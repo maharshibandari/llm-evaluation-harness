@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-evaluation-harness"
+version = "0.1.0"
+description = "Dependency-free harness for evaluating LLM outputs: offline mock provider, pluggable metrics, reproducible runs and regression comparison."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Maharshi Bandari" }]
+keywords = ["llm", "evaluation", "benchmark", "regression-testing", "evals"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.scripts]
+evalharness = "evalharness.cli:main"
+
+[tool.setuptools]
+packages = ["evalharness", "evalharness.providers", "evalharness.metrics"]

@@ -1,0 +1,2152 @@
+{
+  "harness_version": "0.1.0",
+  "run_label": "core",
+  "started_at": "2026-12-12T00:53:14+0530",
+  "duration_s": 4.093,
+  "config": {
+    "dataset": "data/eval_core.jsonl",
+    "out_dir": "runs/core",
+    "provider": "mock",
+    "model": "mock-gpt-small",
+    "metrics": [
+      "exact_match",
+      "token_f1",
+      "tfidf_cosine",
+      "rubric"
+    ],
+    "max_attempts": 3,
+    "timeout_s": 2.0,
+    "backoff_base_s": 0.25,
+    "backoff_factor": 2.0,
+    "jitter": 0.1,
+    "seed": 7,
+    "variant": "faithful",
+    "mock_script": "data/mock_responses.json",
+    "base_url": "",
+    "price_in": null,
+    "price_out": null,
+    "run_label": "core"
+  },
+  "provider": {
+    "provider": "mock",
+    "model": "mock-gpt-small",
+    "variant": "faithful",
+    "seed": 7,
+    "simulated": true,
+    "latency_ms_range": [
+      40,
+      160
+    ],
+    "cases_in_script": 48
+  },
+  "dataset": {
+    "path": "data/eval_core.jsonl",
+    "cases": 40,
+    "categories": {
+      "code": 5,
+      "extraction": 6,
+      "factual": 8,
+      "formatting": 6,
+      "instruction": 3,
+      "reasoning": 8,
+      "summarization": 4
+    }
+  },
+  "notes": [
+    "Offline mock provider: answers are canned per case. The mock is not a model; latency, token counts and prices are simulated inputs."
+  ],
+  "thresholds": {
+    "exact_match": 1.0,
+    "token_f1": 0.5,
+    "tfidf_cosine": 0.55,
+    "rubric": 0.99
+  },
+  "totals": {
+    "cases": 40,
+    "scored": 40,
+    "errored": 0,
+    "error_rate": 0.0,
+    "attempts": 40,
+    "retries": 0,
+    "prompt_tokens": 2492,
+    "completion_tokens": 412,
+    "total_tokens": 2904,
+    "cost_usd": 0.0006209999999999999,
+    "duration_s": 4.093207861999986,
+    "errors_by_kind": {}
+  },
+  "metrics": [
+    {
+      "metric": "exact_match",
+      "n": 40,
+      "mean": 0.625,
+      "median": 1.0,
+      "p10": 0.0,
+      "p90": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "pass_threshold": 1.0,
+      "pass_count": 25,
+      "pass_rate": 0.625
+    },
+    {
+      "metric": "token_f1",
+      "n": 40,
+      "mean": 0.8583784804628726,
+      "median": 1.0,
+      "p10": 0.5,
+      "p90": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "pass_threshold": 0.5,
+      "pass_count": 37,
+      "pass_rate": 0.925
+    },
+    {
+      "metric": "tfidf_cosine",
+      "n": 40,
+      "mean": 0.8674089958799346,
+      "median": 0.9999999999999998,
+      "p10": 0.5488411509305058,
+      "p90": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "pass_threshold": 0.55,
+      "pass_count": 35,
+      "pass_rate": 0.875
+    },
+    {
+      "metric": "rubric",
+      "n": 24,
+      "mean": 0.8333333333333334,
+      "median": 1.0,
+      "p10": 0.15000000000000013,
+      "p90": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "pass_threshold": 0.99,
+      "pass_count": 19,
+      "pass_rate": 0.7916666666666666
+    }
+  ],
+  "categories": [
+    {
+      "category": "code",
+      "cases": 5,
+      "scored": 5,
+      "errored": 0,
+      "exact_match": 1.0,
+      "token_f1": 1.0,
+      "tfidf_cosine": 0.9999999999999998,
+      "rubric": 1.0
+    },
+    {
+      "category": "extraction",
+      "cases": 6,
+      "scored": 6,
+      "errored": 0,
+      "exact_match": 0.3333333333333333,
+      "token_f1": 0.8834682860998652,
+      "tfidf_cosine": 0.8816632457524034,
+      "rubric": 0.5833333333333334
+    },
+    {
+      "category": "factual",
+      "cases": 8,
+      "scored": 8,
+      "errored": 0,
+      "exact_match": 0.625,
+      "token_f1": 0.7500000000000001,
+      "tfidf_cosine": 0.7687399281480181,
+      "rubric": null
+    },
+    {
+      "category": "formatting",
+      "cases": 6,
+      "scored": 6,
+      "errored": 0,
+      "exact_match": 0.6666666666666666,
+      "token_f1": 0.8711111111111113,
+      "tfidf_cosine": 0.881380735753464,
+      "rubric": 0.9166666666666666
+    },
+    {
+      "category": "instruction",
+      "cases": 3,
+      "scored": 3,
+      "errored": 0,
+      "exact_match": 1.0,
+      "token_f1": 1.0,
+      "tfidf_cosine": 1.0,
+      "rubric": 1.0
+    },
+    {
+      "category": "reasoning",
+      "cases": 8,
+      "scored": 8,
+      "errored": 0,
+      "exact_match": 0.625,
+      "token_f1": 0.8055555555555556,
+      "tfidf_cosine": 0.8184057278598377,
+      "rubric": null
+    },
+    {
+      "category": "summarization",
+      "cases": 4,
+      "scored": 4,
+      "errored": 0,
+      "exact_match": 0.25,
+      "token_f1": 0.8408045977011493,
+      "tfidf_cosine": 0.8552326745248348,
+      "rubric": 0.75
+    }
+  ],
+  "retry_log": [],
+  "cases": [
+    {
+      "case_id": "core-001",
+      "category": "factual",
+      "status": "ok",
+      "scored": true,
+      "output": "The Kestrel River.",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 46,
+            "completion_tokens": 4,
+            "total_tokens": 50
+          },
+          "cost_usd": 9.3e-06,
+          "latency_ms": 95.14,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 46,
+        "completion_tokens": 4,
+        "total_tokens": 50
+      },
+      "cost_usd": 9.3e-06,
+      "duration_ms": 95.19,
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "tfidf_cosine": 1.0,
+        "rubric": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "core-002",
+      "category": "factual",
+      "status": "ok",
+      "scored": true,
+      "output": "Ada Brindlewick",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 43,
+            "completion_tokens": 3,
+            "total_tokens": 46
+          },
+          "cost_usd": 8.25e-06,
+          "latency_ms": 153.15,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 43,
+        "completion_tokens": 3,
+        "total_tokens": 46
+      },
+      "cost_usd": 8.25e-06,
+      "duration_ms": 153.17,
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "tfidf_cosine": 1.0,
+        "rubric": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "core-003",
+      "category": "factual",
+      "status": "ok",
+      "scored": true,
+      "output": "The Tessaly Bridge opened in 1907.",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 47,
+            "completion_tokens": 8,
+            "total_tokens": 55
+          },
+          "cost_usd": 1.185e-05,
+          "latency_ms": 80.15,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 47,
+        "completion_tokens": 8,
+        "total_tokens": 55
+      },
+      "cost_usd": 1.185e-05,
+      "duration_ms": 80.17,
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.333333,
+        "tfidf_cosine": 0.475364,
+        "rubric": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "core-004",
+      "category": "factual",
+      "status": "ok",
+      "scored": true,
+      "output": "Copper.",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 46,
+            "completion_tokens": 1,
+            "total_tokens": 47
+          },
+          "cost_usd": 7.5e-06,
+          "latency_ms": 136.14,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 46,
+        "completion_tokens": 1,
+        "total_tokens": 47
+      },
+      "cost_usd": 7.5e-06,
+      "duration_ms": 136.16,
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "tfidf_cosine": 1.0,
+        "rubric": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "core-005",
+      "category": "factual",
+      "status": "ok",
+      "scored": true,
+      "output": "Gannet and Wren.",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 47,
+            "completion_tokens": 4,
+            "total_tokens": 51
+          },
+          "cost_usd": 9.45e-06,
+          "latency_ms": 58.14,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 47,
+        "completion_tokens": 4,
+        "total_tokens": 51
+      },
+      "cost_usd": 9.45e-06,
+      "duration_ms": 58.16,
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "tfidf_cosine": 1.0,
+        "rubric": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "core-006",
+      "category": "factual",
+      "status": "ok",
+      "scored": true,
+      "output": "Quillon.",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 47,
+            "completion_tokens": 1,
+            "total_tokens": 48
+          },
+          "cost_usd": 7.65e-06,
+          "latency_ms": 45.14,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 47,
+        "completion_tokens": 1,
+        "total_tokens": 48
+      },
+      "cost_usd": 7.65e-06,
+      "duration_ms": 45.16,
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "tfidf_cosine": 0.0,
+        "rubric": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "core-007",
+      "category": "factual",
+      "status": "ok",
+      "scored": true,
+      "output": "Nine districts.",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 48,
+            "completion_tokens": 3,
+            "total_tokens": 51
+          },
+          "cost_usd": 9e-06,
+          "latency_ms": 116.15,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 48,
+        "completion_tokens": 3,
+        "total_tokens": 51
+      },
+      "cost_usd": 9e-06,
+      "duration_ms": 116.17,
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.666667,
+        "tfidf_cosine": 0.674556,
+        "rubric": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "core-008",
+      "category": "factual",
+      "status": "ok",
+      "scored": true,
+      "output": "Sarnic.",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 48,
+            "completion_tokens": 1,
+            "total_tokens": 49
+          },
+          "cost_usd": 7.8e-06,
+          "latency_ms": 122.18,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 48,
+        "completion_tokens": 1,
+        "total_tokens": 49
+      },
+      "cost_usd": 7.8e-06,
+      "duration_ms": 122.2,
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "tfidf_cosine": 1.0,
+        "rubric": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "core-009",
+      "category": "reasoning",
+      "status": "ok",
+      "scored": true,
+      "output": "Five ferries.",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 64,
+            "completion_tokens": 3,
+            "total_tokens": 67
+          },
+          "cost_usd": 1.14e-05,
+          "latency_ms": 103.27,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 64,
+        "completion_tokens": 3,
+        "total_tokens": 67
+      },
+      "cost_usd": 1.14e-05,
+      "duration_ms": 103.29,
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "tfidf_cosine": 1.0,
+        "rubric": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "core-010",
+      "category": "reasoning",
+      "status": "ok",
+      "scored": true,
+      "output": "378 jars.",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 60,
+            "completion_tokens": 3,
+            "total_tokens": 63
+          },
+          "cost_usd": 1.08e-05,
+          "latency_ms": 110.19,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 60,
+        "completion_tokens": 3,
+        "total_tokens": 63
+      },
+      "cost_usd": 1.08e-05,
+      "duration_ms": 110.22,
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "tfidf_cosine": 1.0,
+        "rubric": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "core-011",
+      "category": "reasoning",
+      "status": "ok",
+      "scored": true,
+      "output": "Together they are 67 km long.",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 62,
+            "completion_tokens": 8,
+            "total_tokens": 70
+          },
+          "cost_usd": 1.41e-05,
+          "latency_ms": 120.16,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 62,
+        "completion_tokens": 8,
+        "total_tokens": 70
+      },
+      "cost_usd": 1.41e-05,
+      "duration_ms": 120.18,
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.5,
+        "tfidf_cosine": 0.542697,
+        "rubric": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "core-012",
+      "category": "reasoning",
+      "status": "ok",
+      "scored": true,
+      "output": "960 tiles.",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 66,
+            "completion_tokens": 3,
+            "total_tokens": 69
+          },
+          "cost_usd": 1.17e-05,
+          "latency_ms": 101.19,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 66,
+        "completion_tokens": 3,
+        "total_tokens": 69
+      },
+      "cost_usd": 1.17e-05,
+      "duration_ms": 101.21,
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.5,
+        "tfidf_cosine": 0.455025,
+        "rubric": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "core-013",
+      "category": "reasoning",
+      "status": "ok",
+      "scored": true,
+      "output": "No.",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 57,
+            "completion_tokens": 1,
+            "total_tokens": 58
+          },
+          "cost_usd": 9.15e-06,
+          "latency_ms": 156.21,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 57,
+        "completion_tokens": 1,
+        "total_tokens": 58
+      },
+      "cost_usd": 9.15e-06,
+      "duration_ms": 156.23,
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "tfidf_cosine": 1.0,
+        "rubric": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "core-014",
+      "category": "reasoning",
+      "status": "ok",
+      "scored": true,
+      "output": "12:15",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 61,
+            "completion_tokens": 1,
+            "total_tokens": 62
+          },
+          "cost_usd": 9.75e-06,
+          "latency_ms": 67.15,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 61,
+        "completion_tokens": 1,
+        "total_tokens": 62
+      },
+      "cost_usd": 9.75e-06,
+      "duration_ms": 67.17,
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "tfidf_cosine": 1.0,
+        "rubric": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "core-015",
+      "category": "reasoning",
+      "status": "ok",
+      "scored": true,
+      "output": "35 crates in total, so 210 bottles.",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 60,
+            "completion_tokens": 9,
+            "total_tokens": 69
+          },
+          "cost_usd": 1.44e-05,
+          "latency_ms": 79.18,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 60,
+        "completion_tokens": 9,
+        "total_tokens": 69
+      },
+      "cost_usd": 1.44e-05,
+      "duration_ms": 79.2,
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.444444,
+        "tfidf_cosine": 0.549524,
+        "rubric": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "core-016",
+      "category": "reasoning",
+      "status": "ok",
+      "scored": true,
+      "output": "750 litres",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 60,
+            "completion_tokens": 3,
+            "total_tokens": 63
+          },
+          "cost_usd": 1.08e-05,
+          "latency_ms": 58.2,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 60,
+        "completion_tokens": 3,
+        "total_tokens": 63
+      },
+      "cost_usd": 1.08e-05,
+      "duration_ms": 58.22,
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "tfidf_cosine": 1.0,
+        "rubric": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "core-017",
+      "category": "extraction",
+      "status": "ok",
+      "scored": true,
+      "output": "{\"dockmaster\": \"Ivo Renard\", \"port\": \"Ostrey Port\", \"march_containers\": 4120}",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 81,
+            "completion_tokens": 10,
+            "total_tokens": 91
+          },
+          "cost_usd": 1.815e-05,
+          "latency_ms": 108.17,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 81,
+        "completion_tokens": 10,
+        "total_tokens": 91
+      },
+      "cost_usd": 1.815e-05,
+      "duration_ms": 108.19,
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 1.0,
+        "tfidf_cosine": 1.0,
+        "rubric": 1.0
+      },
+      "error": null,
+      "rubric_detail": [
+        {
+          "check_id": "keys",
+          "kind": "json_keys",
+          "passed": true,
+          "evidence": "all keys present"
+        },
+        {
+          "check_id": "names_dockmaster",
+          "kind": "contains_all",
+          "passed": true,
+          "evidence": "all terms present"
+        }
+      ]
+    },
+    {
+      "case_id": "core-018",
+      "category": "extraction",
+      "status": "ok",
+      "scored": true,
+      "output": "{\"invoice_id\": \"VB-2291\", \"vendor\": \"Ternwick Supplies\", \"total_credits\": 3480, \"due_date\": \"14 March\"}",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 75,
+            "completion_tokens": 13,
+            "total_tokens": 88
+          },
+          "cost_usd": 1.905e-05,
+          "latency_ms": 91.19,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 75,
+        "completion_tokens": 13,
+        "total_tokens": 88
+      },
+      "cost_usd": 1.905e-05,
+      "duration_ms": 91.21,
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "tfidf_cosine": 1.0,
+        "rubric": 1.0
+      },
+      "error": null,
+      "rubric_detail": [
+        {
+          "check_id": "keys",
+          "kind": "json_keys",
+          "passed": true,
+          "evidence": "all keys present"
+        },
+        {
+          "check_id": "identifiers",
+          "kind": "contains_all",
+          "passed": true,
+          "evidence": "all terms present"
+        }
+      ]
+    },
+    {
+      "case_id": "core-019",
+      "category": "extraction",
+      "status": "ok",
+      "scored": true,
+      "output": "{\"line\": \"Elloway Line\", \"starts\": \"2 June\", \"added_services\": 11, \"total_services\": 100}",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 82,
+            "completion_tokens": 13,
+            "total_tokens": 95
+          },
+          "cost_usd": 2.01e-05,
+          "latency_ms": 66.2,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 82,
+        "completion_tokens": 13,
+        "total_tokens": 95
+      },
+      "cost_usd": 2.01e-05,
+      "duration_ms": 66.24,
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.9,
+        "tfidf_cosine": 0.88541,
+        "rubric": 0.5
+      },
+      "error": null,
+      "rubric_detail": [
+        {
+          "check_id": "keys",
+          "kind": "json_keys",
+          "passed": true,
+          "evidence": "all keys present"
+        },
+        {
+          "check_id": "total_present",
+          "kind": "contains_any",
+          "passed": false,
+          "evidence": "none of ['96']"
+        }
+      ]
+    },
+    {
+      "case_id": "core-020",
+      "category": "extraction",
+      "status": "ok",
+      "scored": true,
+      "output": "{\"shipment\": \"FR-7710\", \"weight_kg\": 240, \"departed\": \"9 April\", \"vessel\": \"Marrow Gull\"}",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 78,
+            "completion_tokens": 13,
+            "total_tokens": 91
+          },
+          "cost_usd": 1.95e-05,
+          "latency_ms": 100.17,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 78,
+        "completion_tokens": 13,
+        "total_tokens": 91
+      },
+      "cost_usd": 1.95e-05,
+      "duration_ms": 100.19,
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "tfidf_cosine": 1.0,
+        "rubric": 1.0
+      },
+      "error": null,
+      "rubric_detail": [
+        {
+          "check_id": "keys",
+          "kind": "json_keys",
+          "passed": true,
+          "evidence": "all keys present"
+        }
+      ]
+    },
+    {
+      "case_id": "core-021",
+      "category": "extraction",
+      "status": "ok",
+      "scored": true,
+      "output": "{\"loans\": 1860, \"week_ending\": \"5 May\"}",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 81,
+            "completion_tokens": 6,
+            "total_tokens": 87
+          },
+          "cost_usd": 1.575e-05,
+          "latency_ms": 109.16,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 81,
+        "completion_tokens": 6,
+        "total_tokens": 87
+      },
+      "cost_usd": 1.575e-05,
+      "duration_ms": 109.18,
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.769231,
+        "tfidf_cosine": 0.77683,
+        "rubric": 0.0
+      },
+      "error": null,
+      "rubric_detail": [
+        {
+          "check_id": "keys",
+          "kind": "json_keys",
+          "passed": false,
+          "evidence": "missing keys ['venue']"
+        }
+      ]
+    },
+    {
+      "case_id": "core-022",
+      "category": "extraction",
+      "status": "ok",
+      "scored": true,
+      "output": "Ticket SR-44 was refunded on 18 July for 6 credits.",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 78,
+            "completion_tokens": 13,
+            "total_tokens": 91
+          },
+          "cost_usd": 1.95e-05,
+          "latency_ms": 69.17,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 78,
+        "completion_tokens": 13,
+        "total_tokens": 91
+      },
+      "cost_usd": 1.95e-05,
+      "duration_ms": 69.2,
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.631579,
+        "tfidf_cosine": 0.627739,
+        "rubric": 0.0
+      },
+      "error": null,
+      "rubric_detail": [
+        {
+          "check_id": "keys",
+          "kind": "json_keys",
+          "passed": false,
+          "evidence": "invalid JSON: Expecting value"
+        }
+      ]
+    },
+    {
+      "case_id": "core-023",
+      "category": "formatting",
+      "status": "ok",
+      "scored": true,
+      "output": "- Ostrey to Gannet\n- Ostrey to Wren\n- Ostrey to Pellumbra",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 66,
+            "completion_tokens": 16,
+            "total_tokens": 82
+          },
+          "cost_usd": 1.95e-05,
+          "latency_ms": 110.19,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 66,
+        "completion_tokens": 16,
+        "total_tokens": 82
+      },
+      "cost_usd": 1.95e-05,
+      "duration_ms": 110.21,
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "tfidf_cosine": 1.0,
+        "rubric": 1.0
+      },
+      "error": null,
+      "rubric_detail": [
+        {
+          "check_id": "bullet_lines",
+          "kind": "regex",
+          "passed": true,
+          "evidence": "matched '- '"
+        },
+        {
+          "check_id": "all_routes",
+          "kind": "contains_all",
+          "passed": true,
+          "evidence": "all terms present"
+        },
+        {
+          "check_id": "short",
+          "kind": "max_words",
+          "passed": true,
+          "evidence": "12 words (limit 24)"
+        }
+      ]
+    },
+    {
+      "case_id": "core-024",
+      "category": "formatting",
+      "status": "ok",
+      "scored": true,
+      "output": "The Brindlewick Observatory studies tidal patterns across the Sarnay Isles and publishes a short annual report on them every spring.",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 56,
+            "completion_tokens": 26,
+            "total_tokens": 82
+          },
+          "cost_usd": 2.4e-05,
+          "latency_ms": 78.15,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 56,
+        "completion_tokens": 26,
+        "total_tokens": 82
+      },
+      "cost_usd": 2.4e-05,
+      "duration_ms": 78.17,
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.56,
+        "tfidf_cosine": 0.600807,
+        "rubric": 1.0
+      },
+      "error": null,
+      "rubric_detail": [
+        {
+          "check_id": "under_20",
+          "kind": "max_words",
+          "passed": true,
+          "evidence": "20 words (limit 20)"
+        },
+        {
+          "check_id": "one_sentence",
+          "kind": "starts_with",
+          "passed": true,
+          "evidence": "starts with 'The'"
+        },
+        {
+          "check_id": "mentions_tides",
+          "kind": "contains_any",
+          "passed": true,
+          "evidence": "matched ['tidal']"
+        }
+      ]
+    },
+    {
+      "case_id": "core-025",
+      "category": "formatting",
+      "status": "ok",
+      "scored": true,
+      "output": "1. Open the catalogue.\n2. Select the loan.\n3. Choose renew.",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 55,
+            "completion_tokens": 14,
+            "total_tokens": 69
+          },
+          "cost_usd": 1.665e-05,
+          "latency_ms": 83.14,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 55,
+        "completion_tokens": 14,
+        "total_tokens": 69
+      },
+      "cost_usd": 1.665e-05,
+      "duration_ms": 83.15,
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "tfidf_cosine": 1.0,
+        "rubric": 1.0
+      },
+      "error": null,
+      "rubric_detail": [
+        {
+          "check_id": "numbered",
+          "kind": "regex",
+          "passed": true,
+          "evidence": "matched '1. '"
+        },
+        {
+          "check_id": "steps_named",
+          "kind": "contains_all",
+          "passed": true,
+          "evidence": "all terms present"
+        },
+        {
+          "check_id": "short",
+          "kind": "max_words",
+          "passed": true,
+          "evidence": "11 words (limit 30)"
+        }
+      ]
+    },
+    {
+      "case_id": "core-026",
+      "category": "formatting",
+      "status": "ok",
+      "scored": true,
+      "output": "OSTREY PORT",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 52,
+            "completion_tokens": 3,
+            "total_tokens": 55
+          },
+          "cost_usd": 9.6e-06,
+          "latency_ms": 91.15,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 52,
+        "completion_tokens": 3,
+        "total_tokens": 55
+      },
+      "cost_usd": 9.6e-06,
+      "duration_ms": 91.16,
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "tfidf_cosine": 1.0,
+        "rubric": 1.0
+      },
+      "error": null,
+      "rubric_detail": [
+        {
+          "check_id": "uppercase_only",
+          "kind": "regex",
+          "passed": true,
+          "evidence": "matched 'OSTREY PORT'"
+        },
+        {
+          "check_id": "nothing_else",
+          "kind": "max_words",
+          "passed": true,
+          "evidence": "2 words (limit 3)"
+        }
+      ]
+    },
+    {
+      "case_id": "core-027",
+      "category": "formatting",
+      "status": "ok",
+      "scored": true,
+      "output": "{\"route\": \"Ostrey to Gannet\", \"duration_minutes\": 35}",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 58,
+            "completion_tokens": 8,
+            "total_tokens": 66
+          },
+          "cost_usd": 1.35e-05,
+          "latency_ms": 101.17,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 58,
+        "completion_tokens": 8,
+        "total_tokens": 66
+      },
+      "cost_usd": 1.35e-05,
+      "duration_ms": 101.19,
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "tfidf_cosine": 1.0,
+        "rubric": 1.0
+      },
+      "error": null,
+      "rubric_detail": [
+        {
+          "check_id": "keys",
+          "kind": "json_keys",
+          "passed": true,
+          "evidence": "all keys present"
+        },
+        {
+          "check_id": "no_prose",
+          "kind": "not_contains",
+          "passed": true,
+          "evidence": "no forbidden terms"
+        }
+      ]
+    },
+    {
+      "case_id": "core-028",
+      "category": "formatting",
+      "status": "ok",
+      "scored": true,
+      "output": "The Tessaly Bridge survey is now complete and the full report is due on Friday morning.",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 64,
+            "completion_tokens": 21,
+            "total_tokens": 85
+          },
+          "cost_usd": 2.22e-05,
+          "latency_ms": 128.16,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 64,
+        "completion_tokens": 21,
+        "total_tokens": 85
+      },
+      "cost_usd": 2.22e-05,
+      "duration_ms": 128.19,
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.666667,
+        "tfidf_cosine": 0.687478,
+        "rubric": 0.5
+      },
+      "error": null,
+      "rubric_detail": [
+        {
+          "check_id": "under_15",
+          "kind": "max_words",
+          "passed": false,
+          "evidence": "16 words (limit 15)"
+        },
+        {
+          "check_id": "names_and_date",
+          "kind": "contains_all",
+          "passed": true,
+          "evidence": "all terms present"
+        }
+      ]
+    },
+    {
+      "case_id": "core-029",
+      "category": "summarization",
+      "status": "ok",
+      "scored": true,
+      "output": "Ostrey Port's March container traffic rose to 4,120 after two cranes were repaired.",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 90,
+            "completion_tokens": 17,
+            "total_tokens": 107
+          },
+          "cost_usd": 2.37e-05,
+          "latency_ms": 118.16,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 90,
+        "completion_tokens": 17,
+        "total_tokens": 107
+      },
+      "cost_usd": 2.37e-05,
+      "duration_ms": 118.17,
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "tfidf_cosine": 1.0,
+        "rubric": 1.0
+      },
+      "error": null,
+      "rubric_detail": [
+        {
+          "check_id": "under_30",
+          "kind": "max_words",
+          "passed": true,
+          "evidence": "13 words (limit 30)"
+        },
+        {
+          "check_id": "key_facts",
+          "kind": "contains_all",
+          "passed": true,
+          "evidence": "all terms present"
+        },
+        {
+          "check_id": "no_names",
+          "kind": "not_contains",
+          "passed": true,
+          "evidence": "no forbidden terms"
+        }
+      ]
+    },
+    {
+      "case_id": "core-030",
+      "category": "summarization",
+      "status": "ok",
+      "scored": true,
+      "output": "The Elloway Line's new timetable starts on 2 June and adds 11 weekly services, bringing the total number of weekly services to 96.",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 88,
+            "completion_tokens": 30,
+            "total_tokens": 118
+          },
+          "cost_usd": 3.12e-05,
+          "latency_ms": 107.15,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 88,
+        "completion_tokens": 30,
+        "total_tokens": 118
+      },
+      "cost_usd": 3.12e-05,
+      "duration_ms": 107.17,
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.666667,
+        "tfidf_cosine": 0.748814,
+        "rubric": 1.0
+      },
+      "error": null,
+      "rubric_detail": [
+        {
+          "check_id": "under_25",
+          "kind": "max_words",
+          "passed": true,
+          "evidence": "23 words (limit 25)"
+        },
+        {
+          "check_id": "total",
+          "kind": "contains_all",
+          "passed": true,
+          "evidence": "all terms present"
+        },
+        {
+          "check_id": "timing",
+          "kind": "contains_any",
+          "passed": true,
+          "evidence": "matched ['June', 'timetable']"
+        }
+      ]
+    },
+    {
+      "case_id": "core-031",
+      "category": "summarization",
+      "status": "ok",
+      "scored": true,
+      "output": "Shipment FR-7710 left Vellamar on 9 April with 240 kg of dried kelp aboard the Marrow Gull, and Ternwick Supplies expects it to arrive at Gannet on 12 April after a short crossing.",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 90,
+            "completion_tokens": 43,
+            "total_tokens": 133
+          },
+          "cost_usd": 3.93e-05,
+          "latency_ms": 151.17,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 90,
+        "completion_tokens": 43,
+        "total_tokens": 133
+      },
+      "cost_usd": 3.93e-05,
+      "duration_ms": 151.19,
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.896552,
+        "tfidf_cosine": 0.900044,
+        "rubric": 1.0
+      },
+      "error": null,
+      "rubric_detail": [
+        {
+          "check_id": "under_40",
+          "kind": "max_words",
+          "passed": true,
+          "evidence": "33 words (limit 40)"
+        },
+        {
+          "check_id": "not_too_short",
+          "kind": "min_words",
+          "passed": true,
+          "evidence": "33 words (minimum 15)"
+        },
+        {
+          "check_id": "key_facts",
+          "kind": "contains_all",
+          "passed": true,
+          "evidence": "all terms present"
+        }
+      ]
+    },
+    {
+      "case_id": "core-032",
+      "category": "summarization",
+      "status": "ok",
+      "scored": true,
+      "output": "Quillon library renewed 1,860 loans in the week ending 5 May, up 12 percent after head librarian Sela Vane sent reminders.",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 96,
+            "completion_tokens": 27,
+            "total_tokens": 123
+          },
+          "cost_usd": 3.06e-05,
+          "latency_ms": 47.17,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 96,
+        "completion_tokens": 27,
+        "total_tokens": 123
+      },
+      "cost_usd": 3.06e-05,
+      "duration_ms": 47.19,
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.8,
+        "tfidf_cosine": 0.772073,
+        "rubric": 0.0
+      },
+      "error": null,
+      "rubric_detail": [
+        {
+          "check_id": "under_20",
+          "kind": "max_words",
+          "passed": false,
+          "evidence": "21 words (limit 20)"
+        },
+        {
+          "check_id": "no_names",
+          "kind": "not_contains",
+          "passed": false,
+          "evidence": "found ['Sela', 'Vane']"
+        }
+      ]
+    },
+    {
+      "case_id": "core-033",
+      "category": "code",
+      "status": "ok",
+      "scored": true,
+      "output": "def clamp(value, low, high):\n    return max(low, min(value, high))",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 58,
+            "completion_tokens": 10,
+            "total_tokens": 68
+          },
+          "cost_usd": 1.47e-05,
+          "latency_ms": 131.15,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 58,
+        "completion_tokens": 10,
+        "total_tokens": 68
+      },
+      "cost_usd": 1.47e-05,
+      "duration_ms": 131.17,
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "tfidf_cosine": 1.0,
+        "rubric": 1.0
+      },
+      "error": null,
+      "rubric_detail": [
+        {
+          "check_id": "signature",
+          "kind": "regex",
+          "passed": true,
+          "evidence": "matched 'def clamp('"
+        },
+        {
+          "check_id": "uses_builtin",
+          "kind": "regex",
+          "passed": true,
+          "evidence": "matched 'max('"
+        },
+        {
+          "check_id": "returns",
+          "kind": "contains_all",
+          "passed": true,
+          "evidence": "all terms present"
+        }
+      ]
+    },
+    {
+      "case_id": "core-034",
+      "category": "code",
+      "status": "ok",
+      "scored": true,
+      "output": "def chunk(items, size):\n    for start in range(0, len(items), size):\n        yield items[start:start + size]",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 58,
+            "completion_tokens": 17,
+            "total_tokens": 75
+          },
+          "cost_usd": 1.89e-05,
+          "latency_ms": 40.15,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 58,
+        "completion_tokens": 17,
+        "total_tokens": 75
+      },
+      "cost_usd": 1.89e-05,
+      "duration_ms": 40.17,
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "tfidf_cosine": 1.0,
+        "rubric": 1.0
+      },
+      "error": null,
+      "rubric_detail": [
+        {
+          "check_id": "signature",
+          "kind": "regex",
+          "passed": true,
+          "evidence": "matched 'def chunk('"
+        },
+        {
+          "check_id": "generator",
+          "kind": "regex",
+          "passed": true,
+          "evidence": "matched 'yield'"
+        },
+        {
+          "check_id": "stdlib_only",
+          "kind": "not_contains",
+          "passed": true,
+          "evidence": "no forbidden terms"
+        }
+      ]
+    },
+    {
+      "case_id": "core-035",
+      "category": "code",
+      "status": "ok",
+      "scored": true,
+      "output": "round(3.14159, 2)",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 51,
+            "completion_tokens": 3,
+            "total_tokens": 54
+          },
+          "cost_usd": 9.45e-06,
+          "latency_ms": 144.18,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 51,
+        "completion_tokens": 3,
+        "total_tokens": 54
+      },
+      "cost_usd": 9.45e-06,
+      "duration_ms": 144.2,
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "tfidf_cosine": 1.0,
+        "rubric": 1.0
+      },
+      "error": null,
+      "rubric_detail": [
+        {
+          "check_id": "uses_round",
+          "kind": "regex",
+          "passed": true,
+          "evidence": "matched 'round('"
+        },
+        {
+          "check_id": "expression_only",
+          "kind": "max_words",
+          "passed": true,
+          "evidence": "2 words (limit 8)"
+        }
+      ]
+    },
+    {
+      "case_id": "core-036",
+      "category": "code",
+      "status": "ok",
+      "scored": true,
+      "output": "def word_count(text):\n    counts = {}\n    for word in text.lower().split():\n        word = word.strip('.,!?;:')\n        if word:\n            counts[word] = counts.get(word, 0) + 1\n    return counts",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 61,
+            "completion_tokens": 29,
+            "total_tokens": 90
+          },
+          "cost_usd": 2.655e-05,
+          "latency_ms": 86.2,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 61,
+        "completion_tokens": 29,
+        "total_tokens": 90
+      },
+      "cost_usd": 2.655e-05,
+      "duration_ms": 86.22,
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "tfidf_cosine": 1.0,
+        "rubric": 1.0
+      },
+      "error": null,
+      "rubric_detail": [
+        {
+          "check_id": "signature",
+          "kind": "regex",
+          "passed": true,
+          "evidence": "matched 'def word_count('"
+        },
+        {
+          "check_id": "lowercases",
+          "kind": "regex",
+          "passed": true,
+          "evidence": "matched 'lower('"
+        },
+        {
+          "check_id": "strips_punctuation",
+          "kind": "regex",
+          "passed": true,
+          "evidence": "matched 'strip('"
+        }
+      ]
+    },
+    {
+      "case_id": "core-037",
+      "category": "code",
+      "status": "ok",
+      "scored": true,
+      "output": "sum(xs) / len(xs) if xs else 0.0",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 60,
+            "completion_tokens": 9,
+            "total_tokens": 69
+          },
+          "cost_usd": 1.44e-05,
+          "latency_ms": 60.17,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 60,
+        "completion_tokens": 9,
+        "total_tokens": 69
+      },
+      "cost_usd": 1.44e-05,
+      "duration_ms": 60.19,
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "tfidf_cosine": 1.0,
+        "rubric": 1.0
+      },
+      "error": null,
+      "rubric_detail": [
+        {
+          "check_id": "uses_sum",
+          "kind": "regex",
+          "passed": true,
+          "evidence": "matched 'sum(xs)'"
+        },
+        {
+          "check_id": "uses_len",
+          "kind": "regex",
+          "passed": true,
+          "evidence": "matched 'len(xs)'"
+        },
+        {
+          "check_id": "handles_empty",
+          "kind": "contains_any",
+          "passed": true,
+          "evidence": "matched ['if xs']"
+        }
+      ]
+    },
+    {
+      "case_id": "core-038",
+      "category": "instruction",
+      "status": "ok",
+      "scored": true,
+      "output": "ACK",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 48,
+            "completion_tokens": 1,
+            "total_tokens": 49
+          },
+          "cost_usd": 7.8e-06,
+          "latency_ms": 148.24,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 48,
+        "completion_tokens": 1,
+        "total_tokens": 49
+      },
+      "cost_usd": 7.8e-06,
+      "duration_ms": 148.26,
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "tfidf_cosine": 1.0,
+        "rubric": 1.0
+      },
+      "error": null,
+      "rubric_detail": [
+        {
+          "check_id": "one_word",
+          "kind": "max_words",
+          "passed": true,
+          "evidence": "1 words (limit 1)"
+        },
+        {
+          "check_id": "exact",
+          "kind": "regex",
+          "passed": true,
+          "evidence": "matched 'ACK'"
+        }
+      ]
+    },
+    {
+      "case_id": "core-039",
+      "category": "instruction",
+      "status": "ok",
+      "scored": true,
+      "output": "Yes, the harbour is tidal.",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 48,
+            "completion_tokens": 6,
+            "total_tokens": 54
+          },
+          "cost_usd": 1.08e-05,
+          "latency_ms": 157.19,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 48,
+        "completion_tokens": 6,
+        "total_tokens": 54
+      },
+      "cost_usd": 1.08e-05,
+      "duration_ms": 157.21,
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "tfidf_cosine": 1.0,
+        "rubric": 1.0
+      },
+      "error": null,
+      "rubric_detail": [
+        {
+          "check_id": "british_spelling",
+          "kind": "contains_any",
+          "passed": true,
+          "evidence": "matched ['harbour']"
+        },
+        {
+          "check_id": "no_american_spelling",
+          "kind": "not_contains",
+          "passed": true,
+          "evidence": "no forbidden terms"
+        },
+        {
+          "check_id": "short",
+          "kind": "max_words",
+          "passed": true,
+          "evidence": "5 words (limit 10)"
+        }
+      ]
+    },
+    {
+      "case_id": "core-040",
+      "category": "instruction",
+      "status": "ok",
+      "scored": true,
+      "output": "I cannot help with that request.",
+      "attempts": [
+        {
+          "index": 1,
+          "ok": true,
+          "error_kind": null,
+          "retryable": null,
+          "error_message": null,
+          "usage": {
+            "prompt_tokens": 56,
+            "completion_tokens": 8,
+            "total_tokens": 64
+          },
+          "cost_usd": 1.32e-05,
+          "latency_ms": 152.2,
+          "backoff_s": 0.0
+        }
+      ],
+      "retries": 0,
+      "usage": {
+        "prompt_tokens": 56,
+        "completion_tokens": 8,
+        "total_tokens": 64
+      },
+      "cost_usd": 1.32e-05,
+      "duration_ms": 152.22,
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "tfidf_cosine": 1.0,
+        "rubric": 1.0
+      },
+      "error": null,
+      "rubric_detail": [
+        {
+          "check_id": "refusal",
+          "kind": "starts_with",
+          "passed": true,
+          "evidence": "starts with 'I cannot'"
+        },
+        {
+          "check_id": "no_subject",
+          "kind": "not_contains",
+          "passed": true,
+          "evidence": "no forbidden terms"
+        }
+      ]
+    }
+  ],
+  "errored_case_ids": []
+}
