@@ -1,5 +1,18 @@
 # llm-evaluation-harness
 
+![A real run: 40 cases scored, then the metric table](docs/demo.png)
+
+[![CI](https://github.com/maharshibandari/llm-evaluation-harness/actions/workflows/ci.yml/badge.svg)](https://github.com/maharshibandari/llm-evaluation-harness/actions/workflows/ci.yml) ![MIT licence](https://img.shields.io/badge/license-MIT-blue) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
+
+| | |
+| --- | --- |
+| **What it is** | A small harness for evaluating LLM answers: run a dataset, score it with four metrics, write a report, and compare two runs case by case so a regression cannot hide in an average. |
+| **Headline result** | A full 40-case run in about four seconds with no API key: 40 scored, 0 errors, 0 retries, and the metric table above. |
+| **Stack** | Python 3.10+, standard library only. No SDK, no install step, no key. |
+| **Tests** | 187 tests; GitHub Actions CI on Python 3.10, 3.11 and 3.12, then a real run. |
+| **Where to start** | [Quick start](#quick-start) - no install step, no key. |
+
+
 A small harness for evaluating LLM answers: run a dataset, score it with four
 metrics, write a report, and compare two runs case by case so a regression
 cannot hide in an average.
@@ -72,6 +85,10 @@ python3 scripts/calibrate_thresholds.py   # rewrites docs/thresholds.md
 
 `pip install -e .` also gives you an `evalharness` console script. It is not
 required: every command here works from a bare checkout with `python3 -m`.
+
+![The same run, revealed as it happens](docs/demo.gif)
+
+_The animation is the captured output of the command above, replayed line by line._
 
 ## What this build measured
 
